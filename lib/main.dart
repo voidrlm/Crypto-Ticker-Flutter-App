@@ -1,24 +1,32 @@
 import 'package:flutter/material.dart';
-import './widgets/home/screen.dart';
+
+import 'screens/home_screen.dart';
+import 'services/coin_api.dart';
+import 'theme/app_theme.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(CryptoTickerApp(repository: CoinGeckoApi()));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class CryptoTickerApp extends StatelessWidget {
+  const CryptoTickerApp({
+    super.key,
+    required this.repository,
+    this.autoRefresh = const Duration(seconds: 60),
+  });
 
-  // This widget is the root of your application.
+  final CoinRepository repository;
+  final Duration? autoRefresh;
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Cryptocurrency',
-      theme: ThemeData(
-        colorScheme:
-            ColorScheme.fromSeed(seedColor: Color.fromARGB(112, 0, 146, 44)),
-        useMaterial3: true,
-      ),
-      home: const MyHomePage(title: "Cryptocurrencies"),
+      title: 'Crypto Ticker',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.system,
+      home: HomeScreen(repository: repository, autoRefresh: autoRefresh),
     );
   }
 }
